@@ -1,0 +1,46 @@
+<?php
+/**
+ * Виджет вкладки "Общие сведения" (русской локализации).
+ * 
+ * Этот файл является частью модуля "Рабочее пространство".
+ * 
+ * @copyright Copyright (c) 2015 RosGear
+ * @license https://rosgear.ru/license/
+ * 
+ * @var bool $empty
+ * @var string profileName
+ * @var string username
+ * @var string visitedDate
+ * @var string browser
+ * @var string os
+ * @var string ipAddress
+ * @var string roles
+ * @var array site
+ */
+
+?>
+<div class="g-bs-tab__header">Общие сведения</div>
+<div class="g-bs-tab__set">
+<?php if ($empty) : ?>
+    <div class="g-bs-tab__title">Нет данных для отображения.</div>
+</div>
+<?php return; endif; ?>
+    <div class="g-bs-tab__title">Вы авторизовались как: <span><?= $profileName ?></span></div>
+    <p><label>Дата авторизации:</label> <?= $visitedDate ?></p>
+    <p><label>Браузер:</label> <?= $browser ?></p>
+    <p><label>Операциооная система:</label> <?= $os ?></p>
+    <p><label>IP адрес:</label> <?= $ipAddress ?></p>
+    <p><label>Имя пользователя:</label> <?= $username ?></p>
+    <p><label>Роль пользователя:</label> <?= $roles ?></p>
+    <p>&nbsp;</p>
+    <div class="g-bs-tab__title">Сайт <span><?= GE_MULTISITE ? '(режим «Мультисайт»)' : '' ?></span></div>
+<?php if (GE_MULTISITE && GE_MODE_DEV): ?>
+    <p><label>Идентификатор:</label> <?= $site['id'] ?></p>
+    <p><label>Идентификатор данных:</label> <?= $site['dataId'] ?></p>
+<?php endif ?>
+    <p><label>Домен:</label> <a target="_blank" href="https://<?= $site['domain'] ?>"><?= $site['domain'] ?></a></p>
+    <p><label>Название:</label> <?= $site['title'] ?></p>
+    <p><label>Описание:</label> <?= $site['description'] ?></p>
+    <p><label>Индексация:</label> <?= $site['robots'] ?: '[ не указана ]' ?></p>
+    <p><label>Состояние:</label> <?= $site['active'] ? 'активный' : 'не активный' ?></p>
+</div>
