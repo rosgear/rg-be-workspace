@@ -159,7 +159,7 @@ class IndexController extends Controller
         /** @var \Ge\Language\Language $language */
         $language = Ge::$app->language;
         /** @var string $path Локальный путь к файлам локализации Панели */
-        $path = '/vendors/rg/panel/locale/';
+        $path = '/vendors/ge/panel/locale/';
         // 
         if (!$script->exists($path . $language->locale))
             $locale = $language->alternative;

@@ -35,7 +35,7 @@ $this->registerAsset('workspace');
                 versionName: '<?= Ge::$app->version->code ?>',
                 debug: <?= Str::boolToStr(GE_MODE_DEV) ?>,
                 mode: '<?= GE_MODE ?>',
-                path: '<?= Url::toPublished('/vendors/rg/panel') ?>',
+                path: '<?= Url::toPublished('/vendors/ge/panel') ?>',
                 workspace: {
                     route: '@backend/workspace',
                     url: '<?= Url::toMatch() ?>'
@@ -88,7 +88,7 @@ $this->registerAsset('workspace');
                     waiting: 2000
                 },
                 classPath: [
-                    ['Ext.ux', '<?= Url::toPublished('/vendors/rg/panel/ext/ux') ?>']
+                    ['Ext.ux', '<?= Url::toPublished('/vendors/ge/panel/ext/ux') ?>']
                 ]
             }
         }
